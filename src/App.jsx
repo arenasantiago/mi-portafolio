@@ -1,93 +1,203 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Mail, GitBranch, Link } from 'lucide-react';
+import {
+  ArrowRight,
+  MessageCircle,
+  GitBranch,
+  Link,
+  Menu,
+  X,
+} from 'lucide-react';
+import Services from './components/Services';
 import Projects from './components/Projects';
+import Stack from './components/Stack';
+import About from './components/About';
+import Contact from './components/Contact';
+import { CONTACT, getWhatsAppUrl } from './data/contact';
+
+const NAV_LINKS = [
+  { href: '#servicios', label: 'Servicios' },
+  { href: '#proyectos', label: 'Proyectos' },
+  { href: '#stack', label: 'Stack' },
+  { href: '#sobre-mi', label: 'Sobre mí' },
+];
 
 function App() {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const closeMobileMenu = () => setMobileMenuOpen(false);
+
   return (
     <div className="min-h-screen bg-brand-dark flex flex-col">
-      {/* Navegación súper limpia */}
-      <nav className="w-full p-6 flex justify-between items-center max-w-6xl mx-auto">
-        <div className="text-2xl font-heading font-bold text-white tracking-tighter">
-          arena<span className="text-brand-purple">santiago</span>
-        </div>
-        <div className="hidden md:flex gap-6 text-sm font-medium text-brand-muted">
-          <a href="#proyectos" className="hover:text-brand-purple transition-colors">Proyectos</a>
-          <a href="#sobre-mi" className="hover:text-brand-purple transition-colors">Sobre mí</a>
-          <a href="#stack" className="hover:text-brand-purple transition-colors">Stack</a>
-        </div>
-      </nav>
-
-      {/* Hero Section Modificado */}
-      <main className="flex-grow flex items-center justify-center px-6 py-12">
-        <div className="max-w-4xl mx-auto flex flex-col items-center">
-          
-          {/* 1. Sección de Perfil (Lado a lado en escritorio) */}
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="flex flex-col md:flex-row items-center md:items-center gap-6 md:gap-10 mb-12 text-center md:text-left bg-white/5 p-6 md:p-8 rounded-2xl border border-white/10 shadow-lg"
+      {/* Navegación pegajosa con soporte móvil */}
+      <header className="sticky top-0 z-50 w-full bg-brand-dark/85 backdrop-blur-md border-b border-white/5">
+        <nav className="w-full px-6 py-4 flex justify-between items-center max-w-6xl mx-auto">
+          <a
+            href="#"
+            className="text-xl md:text-2xl font-heading font-bold text-white tracking-tighter"
           >
-            {/* Contenedor de la foto (Más grande y a la izquierda en MD) */}
+            arena<span className="text-brand-purple">santiago</span>
+            <span className="text-brand-muted text-sm font-normal">.dev</span>
+          </a>
+
+          {/* Enlaces escritorio */}
+          <div className="hidden md:flex items-center gap-7 text-sm font-medium text-brand-muted">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="hover:text-brand-purple transition-colors"
+              >
+                {link.label}
+              </a>
+            ))}
+            <a
+              href="#contacto"
+              className="bg-brand-purple hover:bg-purple-600 text-white px-4 py-2 rounded-lg font-semibold transition-all shadow-[0_0_14px_rgba(139,92,246,0.3)]"
+            >
+              Cotizar proyecto
+            </a>
+          </div>
+
+          {/* Botón menú móvil */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="md:hidden p-2 text-brand-light hover:text-brand-purple rounded-lg border border-white/10 bg-white/5"
+            aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
+          >
+            {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </nav>
+
+        {/* Menú desplegable móvil */}
+        {mobileMenuOpen && (
+          <div className="md:hidden px-6 pb-5 pt-2 bg-brand-dark border-b border-white/10 flex flex-col gap-3">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={closeMobileMenu}
+                className="py-2 text-base font-medium text-brand-light hover:text-brand-purple transition-colors"
+              >
+                {link.label}
+              </a>
+            ))}
+            <a
+              href="#contacto"
+              onClick={closeMobileMenu}
+              className="mt-2 bg-brand-purple hover:bg-purple-600 text-white text-center px-5 py-3 rounded-xl font-semibold transition-all"
+            >
+              Cotizar proyecto
+            </a>
+          </div>
+        )}
+      </header>
+
+      {/* Hero Section */}
+      <main className="flex-grow flex items-center justify-center px-6 py-14 md:py-20">
+        <div className="max-w-4xl mx-auto flex flex-col items-center">
+          {/* 1. Tarjeta de Perfil */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            className="flex flex-col md:flex-row items-center gap-6 md:gap-10 mb-12 text-center md:text-left bg-white/5 p-6 md:p-8 rounded-2xl border border-white/10 shadow-lg"
+          >
             <div className="flex-shrink-0">
-              <div className="w-40 h-40 md:w-48 md:h-48 rounded-full overflow-hidden border-4 border-brand-purple/40 p-1 shadow-[0_0_20px_rgba(139,92,246,0.2)]">
-                <img 
-                  src="/foto-hdv.png" 
-                  alt="Santiago Arenas" 
+              <div className="w-36 h-36 md:w-44 md:h-44 rounded-full overflow-hidden border-4 border-brand-purple/40 p-1 shadow-[0_0_20px_rgba(139,92,246,0.2)]">
+                <img
+                  src="/foto-hdv.png"
+                  alt="Santiago Arenas — Desarrollador de Software"
                   className="w-full h-full rounded-full object-cover"
                 />
               </div>
             </div>
-            
-            {/* Contenedor del texto (A la derecha en MD) */}
+
             <div className="flex flex-col items-center md:items-start max-w-md">
+              <span className="inline-flex items-center gap-2 text-xs font-semibold text-emerald-400 bg-emerald-400/10 border border-emerald-400/20 px-3 py-1 rounded-full mb-3">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                Disponible para proyectos a medida
+              </span>
+
               <h1 className="text-3xl md:text-4xl font-heading font-bold text-white mb-3">
                 Hola, soy Santiago Arenas.
               </h1>
-              <p className="text-brand-muted text-base mb-6 leading-relaxed">
-                Construyo soluciones tecnológicas eficientes, accesibles y orientadas a potenciar tanto negocios locales como globales.
+              <p className="text-brand-muted text-base mb-5 leading-relaxed">
+                Construyo plataformas web, sistemas de pedidos y automatizaciones con IA
+                orientadas a generar ventas y eficiencia real en tu negocio.
               </p>
 
-              {/* Redes Sociales */}
-              <div className="flex gap-4">
-                <a href="https://github.com/arenasantiago" target="_blank" rel="noreferrer" className="p-2 text-brand-muted hover:text-white hover:bg-brand-purple/20 rounded-full transition-all border border-transparent hover:border-brand-purple/30">
-                  <GitBranch size={22} />
+              <div className="flex gap-3">
+                <a
+                  href={CONTACT.github}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Perfil de GitHub"
+                  className="p-2.5 text-brand-muted hover:text-white hover:bg-brand-purple/20 rounded-full transition-all border border-white/10 hover:border-brand-purple/40"
+                >
+                  <GitBranch size={20} />
                 </a>
-                <a href="https://www.linkedin.com/in/santiago-arenas-holguin/" target="_blank" rel="noreferrer" className="p-2 text-brand-muted hover:text-white hover:bg-brand-purple/20 rounded-full transition-all border border-transparent hover:border-brand-purple/30">
-                  <Link size={22} />
+                <a
+                  href={CONTACT.linkedin}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Perfil de LinkedIn"
+                  className="p-2.5 text-brand-muted hover:text-white hover:bg-brand-purple/20 rounded-full transition-all border border-white/10 hover:border-brand-purple/40"
+                >
+                  <Link size={20} />
                 </a>
               </div>
             </div>
           </motion.div>
 
-          {/* 2. Propuesta de Valor y Call to Actions (CTAs) */}
+          {/* 2. Propuesta de Valor y CTAs */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="flex flex-col items-center text-center mt-4"
+            transition={{ delay: 0.15 }}
+            className="flex flex-col items-center text-center"
           >
             <h2 className="text-brand-purple font-semibold tracking-wide uppercase text-sm md:text-base mb-4">
-              Desarrollador Full Stack
+              Desarrollo Full-Stack · Software a Medida · Automatización IA
             </h2>
-            
-            <h3 className="text-4xl md:text-6xl font-heading font-bold text-white mb-8 leading-tight max-w-3xl">
-              Resolviendo problemas complejos con <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-purple to-purple-400">código limpio.</span>
+
+            <h3 className="text-4xl md:text-6xl font-heading font-bold text-white mb-6 leading-tight max-w-3xl">
+              Software que resuelve problemas reales con{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-brand-purple to-purple-400">
+                código limpio.
+              </span>
             </h3>
-            
+
+            <p className="text-brand-muted text-base md:text-lg max-w-2xl mb-9 leading-relaxed">
+              Desde catálogos digitales con pedidos a WhatsApp para comercios en crecimiento
+              hasta backends empresariales e integraciones con Inteligencia Artificial.
+            </p>
+
             <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto justify-center">
-              <a href="#proyectos" className="bg-brand-purple hover:bg-purple-600 text-white px-8 py-3 rounded-lg font-medium flex items-center justify-center gap-2 transition-all shadow-[0_0_15px_rgba(139,92,246,0.3)] hover:shadow-[0_0_25px_rgba(139,92,246,0.5)]">
-                Ver proyectos <ArrowRight size={18} />
+              <a
+                href={getWhatsAppUrl()}
+                target="_blank"
+                rel="noreferrer"
+                className="bg-brand-purple hover:bg-purple-600 text-white px-8 py-3.5 rounded-xl font-semibold flex items-center justify-center gap-2 transition-all shadow-[0_0_18px_rgba(139,92,246,0.35)] hover:shadow-[0_0_28px_rgba(139,92,246,0.55)]"
+              >
+                <MessageCircle size={19} /> Hablemos por WhatsApp
               </a>
-              <a href="#contacto" className="border border-brand-muted hover:border-brand-purple hover:text-brand-purple text-brand-light px-8 py-3 rounded-lg font-medium flex items-center justify-center gap-2 transition-all bg-white/5 hover:bg-brand-purple/10">
-                <Mail size={18} /> Contactar
+              <a
+                href="#proyectos"
+                className="border border-white/15 hover:border-brand-purple hover:text-brand-purple text-brand-light px-8 py-3.5 rounded-xl font-medium flex items-center justify-center gap-2 transition-all bg-white/5 hover:bg-brand-purple/10"
+              >
+                Ver trabajo real <ArrowRight size={18} />
               </a>
             </div>
           </motion.div>
-
         </div>
       </main>
 
+      <Services />
       <Projects />
+      <Stack />
+      <About />
+      <Contact />
     </div>
   );
 }

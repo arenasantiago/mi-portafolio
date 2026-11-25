@@ -1,15 +1,14 @@
 @import "tailwindcss";
-@config "../tailwind.config.js";
 
 @theme {
   --color-brand-dark: #0A0A0A;
   --color-brand-purple: #8B5CF6;
   --color-brand-light: #E2E8F0;
   --color-brand-muted: #94A3B8;
-  --font-sans: Inter, sans-serif;
-  --font-heading: Montserrat, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-heading: "Montserrat", system-ui, -apple-system, sans-serif;
 }
 
 body {
-  @apply bg-brand-dark text-brand-light font-sans antialiased;
+  @apply bg-brand-dark text-brand-light font-sans antialiased selection:bg-brand-purple/30 selection:text-white;
 }
