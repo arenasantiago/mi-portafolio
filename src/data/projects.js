@@ -12,7 +12,7 @@ export const projects = [
     tech: ['Angular', 'TypeScript', 'Supabase', 'Tailwind CSS'],
     icon: 'store',
     repo: 'https://github.com/arenasantiago/arepaslatroncalv.2',
-    demo: null,
+    demo: 'https://arepaslatroncal.com',
   },
   {
     id: 'truth-tribunal',
