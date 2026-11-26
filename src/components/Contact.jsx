@@ -7,6 +7,7 @@ import {
   Check,
   GitBranch,
   Link,
+  Camera,
   MapPin,
 } from 'lucide-react';
 import { CONTACT, getWhatsAppUrl } from '../data/contact';
@@ -107,6 +108,15 @@ function Contact() {
                 <Link size={16} className="text-brand-purple" />
                 LinkedIn
               </a>
+              <a
+                href={CONTACT.instagram}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 hover:text-white transition-colors"
+              >
+                <Camera size={16} className="text-brand-purple" />
+                {CONTACT.instagramHandle}
+              </a>
             </div>
           </motion.div>
         </div>
@@ -114,11 +124,20 @@ function Contact() {
 
       <footer className="w-full px-6 py-8 border-t border-white/5 text-center text-sm text-brand-muted">
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="font-heading font-bold text-white tracking-tight">
-            arena<span className="text-brand-purple">santiago</span>
-            <span className="text-brand-muted font-normal">.dev</span>
+          <div className="flex items-center gap-2 font-heading font-bold text-white tracking-tight">
+            <img
+              src="/as-logo.png"
+              alt="AS"
+              width="28"
+              height="28"
+              className="w-7 h-7 rounded-md border border-brand-purple/30"
+            />
+            <span>
+              arena<span className="text-brand-purple">santiago</span>
+              <span className="text-brand-muted font-normal">.dev</span>
+            </span>
           </div>
-          <p>© {new Date().getFullYear()} Santiago Arenas. Construido con código limpio.</p>
+          <p>© {new Date().getFullYear()} Santiago Arenas · Ingeniería, Tecnología y Desarrollo.</p>
         </div>
       </footer>
     </>

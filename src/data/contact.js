@@ -7,6 +7,8 @@ export const CONTACT = {
   email: 'arenas4545a@gmail.com',
   github: 'https://github.com/arenasantiago',
   linkedin: 'https://www.linkedin.com/in/santiago-arenas-holguin/',
+  instagram: 'https://www.instagram.com/arenasantiago.dev/',
+  instagramHandle: '@arenasantiago.dev',
   location: 'Medellín, Colombia · Trabajo remoto global',
   domain: 'arenasantiago.dev',
 };

@@ -5,6 +5,7 @@ import {
   MessageCircle,
   GitBranch,
   Link,
+  Camera,
   Menu,
   X,
 } from 'lucide-react';
@@ -29,15 +30,24 @@ function App() {
 
   return (
     <div className="min-h-screen bg-brand-dark flex flex-col">
-      {/* Navegación pegajosa con soporte móvil */}
+      {/* Navegación pegajosa con isotipo AS y soporte móvil */}
       <header className="sticky top-0 z-50 w-full bg-brand-dark/85 backdrop-blur-md border-b border-white/5">
-        <nav className="w-full px-6 py-4 flex justify-between items-center max-w-6xl mx-auto">
+        <nav className="w-full px-6 py-3.5 flex justify-between items-center max-w-6xl mx-auto">
           <a
             href="#"
-            className="text-xl md:text-2xl font-heading font-bold text-white tracking-tighter"
+            className="flex items-center gap-2.5 text-xl md:text-2xl font-heading font-bold text-white tracking-tighter group"
           >
-            arena<span className="text-brand-purple">santiago</span>
-            <span className="text-brand-muted text-sm font-normal">.dev</span>
+            <img
+              src="/as-logo.png"
+              alt="Isotipo AS de Santiago Arenas"
+              width="36"
+              height="36"
+              className="w-9 h-9 rounded-lg border border-brand-purple/30 group-hover:border-brand-purple/70 transition-colors"
+            />
+            <span>
+              arena<span className="text-brand-purple">santiago</span>
+              <span className="text-brand-muted text-sm font-normal">.dev</span>
+            </span>
           </a>
 
           {/* Enlaces escritorio */}
@@ -97,7 +107,7 @@ function App() {
       {/* Hero Section */}
       <main className="flex-grow flex items-center justify-center px-6 py-14 md:py-20">
         <div className="max-w-4xl mx-auto flex flex-col items-center">
-          {/* 1. Tarjeta de Perfil */}
+          {/* 1. Tarjeta de Perfil con foto real (confianza humana) */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
@@ -107,7 +117,9 @@ function App() {
               <div className="w-36 h-36 md:w-44 md:h-44 rounded-full overflow-hidden border-4 border-brand-purple/40 p-1 shadow-[0_0_20px_rgba(139,92,246,0.2)]">
                 <img
                   src="/foto-hdv.png"
-                  alt="Santiago Arenas — Desarrollador de Software"
+                  alt="Santiago Arenas — Desarrollador de Software en Medellín, Colombia"
+                  width="176"
+                  height="176"
                   className="w-full h-full rounded-full object-cover"
                 />
               </div>
@@ -132,7 +144,8 @@ function App() {
                   href={CONTACT.github}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label="Perfil de GitHub"
+                  aria-label="Perfil de GitHub de Santiago Arenas"
+                  title="GitHub"
                   className="p-2.5 text-brand-muted hover:text-white hover:bg-brand-purple/20 rounded-full transition-all border border-white/10 hover:border-brand-purple/40"
                 >
                   <GitBranch size={20} />
@@ -141,10 +154,21 @@ function App() {
                   href={CONTACT.linkedin}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label="Perfil de LinkedIn"
+                  aria-label="Perfil de LinkedIn de Santiago Arenas"
+                  title="LinkedIn"
                   className="p-2.5 text-brand-muted hover:text-white hover:bg-brand-purple/20 rounded-full transition-all border border-white/10 hover:border-brand-purple/40"
                 >
                   <Link size={20} />
+                </a>
+                <a
+                  href={CONTACT.instagram}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Instagram @arenasantiago.dev"
+                  title="Instagram @arenasantiago.dev"
+                  className="p-2.5 text-brand-muted hover:text-white hover:bg-brand-purple/20 rounded-full transition-all border border-white/10 hover:border-brand-purple/40"
+                >
+                  <Camera size={20} />
                 </a>
               </div>
             </div>
@@ -158,7 +182,7 @@ function App() {
             className="flex flex-col items-center text-center"
           >
             <h2 className="text-brand-purple font-semibold tracking-wide uppercase text-sm md:text-base mb-4">
-              Desarrollo Full-Stack · Software a Medida · Automatización IA
+              Ingeniería · Tecnología · Desarrollo de Software
             </h2>
 
             <h3 className="text-4xl md:text-6xl font-heading font-bold text-white mb-6 leading-tight max-w-3xl">

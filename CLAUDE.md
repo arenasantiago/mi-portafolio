@@ -33,10 +33,16 @@ npm run lint      # ESLint
 ## Estructura
 
 ```text
-index.html               HTML en español, SEO, OpenGraph y Google Fonts (Inter + Montserrat)
+index.html               HTML en español, canonical, JSON-LD (Person + ProfessionalService + WebSite), OpenGraph 1200x630 y Google Fonts
+vercel.json              cabeceras de seguridad en producción
 public/
-  foto-hdv.png           foto de perfil del hero y vista previa OpenGraph
-  favicon.svg
+  favicon.png            isotipo AS 192x192 para pestañas y resultados de Google Search
+  apple-touch-icon.png   isotipo AS 180x180
+  as-logo.png            isotipo AS 128x128 para navbar y footer
+  og-arenasantiago.png   banner social 1200x630 sin marcas de agua
+  foto-hdv.png           foto de perfil real del hero
+  robots.txt             directivas de rastreo + ruta a sitemap.xml
+  sitemap.xml            mapa XML canónico de arenasantiago.dev
 src/
   main.jsx               createRoot + StrictMode; importa index.css
   App.jsx                header responsive + hero comercial + secciones principales
