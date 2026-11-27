@@ -59,17 +59,6 @@ export const projects = [
     demo: null,
   },
   {
-    id: 'fisica-simulador',
-    category: 'Visualización Interactiva',
-    name: 'Simulador de Conservación de Energía',
-    description:
-      'Aplicación web interactiva que modela y visualiza la conservación de la energía mecánica en tiempo real, integrando gráficos analíticos con D3.js y validación matemática.',
-    tech: ['React', 'TypeScript', 'D3.js'],
-    icon: 'atom',
-    repo: 'https://github.com/arenasantiago/fisica-simulador',
-    demo: 'https://fisica-simulador.vercel.app',
-  },
-  {
     id: 'gymstatus',
     category: 'App Móvil Full-Stack',
     name: 'GymStatus',

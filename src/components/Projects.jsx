@@ -4,7 +4,6 @@ import {
   ExternalLink,
   Scale,
   Gem,
-  Atom,
   Dumbbell,
   Car,
   Store,
@@ -19,7 +18,6 @@ const ICONS = {
   gem: Gem,
   wrench: Wrench,
   car: Car,
-  atom: Atom,
   dumbbell: Dumbbell,
 };
 
